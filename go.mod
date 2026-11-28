@@ -13,7 +13,7 @@ require (
 	github.com/briandowns/spinner v1.23.2
 	github.com/cenkalti/backoff/v7 v7.0.3
 	github.com/cheggaaa/pb/v3 v3.2.1
-	github.com/cloudevents/sdk-go/v2 v2.16.0
+	github.com/cloudevents/sdk-go/v2 v2.16.2
 	github.com/containerd/errdefs v1.0.0
 	github.com/diskfs/go-diskfs v1.9.3
 	github.com/distribution/reference v0.6.0
