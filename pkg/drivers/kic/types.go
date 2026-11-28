@@ -24,13 +24,14 @@ import (
 
 const (
 	// Version is the current version of kic
-	Version = "v0.0.25"
+	Version = "v0.0.51-1795600926-24126"
+
 	// SHA of the kic base image
-	baseImageSHA = "6f936e3443b95cd918d77623bf7b595653bb382766e280290a02b4a349e88b79"
+	baseImageSHA = "85af509d9f28d47934a8dd52a229b8d3bacfb4017066e664e18d8a6ecf0d5a3c"
 	// The name of the GCR kicbase repository
-	gcrRepo = "gcr.io/k8s-minikube/kicbase"
+	gcrRepo = "docker.io/kicbase/build"
 	// The name of the Dockerhub kicbase repository
-	dockerhubRepo = "docker.io/kicbase/stable"
+	dockerhubRepo = "docker.io/kicbase/build"
 )
 
 var (
@@ -48,6 +49,13 @@ var (
 	}
 )
 
+// DefaultImages returns the kicbase images used by default, in priority order.
+// Only the primary image is published at the moment; additional registry
+// fallbacks can be appended when they are available.
+func DefaultImages() []string {
+	return []string{BaseImage}
+}
+
 // Config is configuration for the kic driver used by registry
 type Config struct {
 	ClusterName       string            // The cluster the container belongs to
@@ -63,7 +71,10 @@ type Config struct {
 	Envs              map[string]string // key,value of environment variables passed to the node
 	KubernetesVersion string            // Kubernetes version to install
 	ContainerRuntime  string            // container runtime kic is running
-	Network           string            //  network to run with kic
+	Network           string            // network to run with kic
+	Subnet            string            // subnet to be used on kic cluster
+	StaticIP          string            // static IP for the kic cluster
 	ExtraArgs         []string          // a list of any extra option to pass to oci binary during creation time, for example --expose 8080...
 	ListenAddress     string            // IP Address to listen to
+	GPUs              string            // add GPU devices to the container
 }
